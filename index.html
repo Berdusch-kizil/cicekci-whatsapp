@@ -3,94 +3,615 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Papatya Çiçekçilik | WhatsApp ile Sipariş</title>
+    <title>Papatya Çiçekçilik | Elde hazırlanan buketler, WhatsApp ile sipariş</title>
+    <meta
+      name="description"
+      content="Papatya Çiçekçilik: günlük taze çiçeklerle elde hazırlanan buket, kutuda çiçek, aranjman ve orkideler. Şehir içi aynı gün teslimat, siparişiniz doğrudan WhatsApp’a düşer."
+    />
+    <meta name="theme-color" content="#f6f0e6" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:title" content="Papatya Çiçekçilik | Elde hazırlanan buketler" />
+    <meta property="og:description" content="Günlük taze çiçekler, şehir içi aynı gün teslimat. Siparişiniz doğrudan WhatsApp’a düşer." />
+    <meta property="og:image" content="/images/hero-1.png" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
   </head>
 
-  <body class="bg-rose-50/40 text-gray-800">
-    <nav class="sticky top-0 z-50 border-b border-rose-100 bg-white/90 backdrop-blur">
-      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-        <a href="#" class="font-display text-2xl font-bold text-rose-600">🌸 Papatya</a>
-        <div class="hidden gap-8 text-sm font-medium md:flex">
-          <a href="#urunler" class="hover:text-rose-600">Çiçekler</a>
-          <a href="#nasil" class="hover:text-rose-600">Nasıl Sipariş?</a>
-          <a href="#yorumlar" class="hover:text-rose-600">Yorumlar</a>
-          <a href="#iletisim" class="hover:text-rose-600">İletişim</a>
-        </div>
-        <a data-wa="Merhaba, bilgi almak istiyorum." class="rounded-full bg-green-600 px-5 py-2 text-sm font-medium text-white hover:bg-green-700">💬 WhatsApp</a>
-      </div>
-    </nav>
+  <body>
+    <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+      <symbol id="i-wa" viewBox="0 0 24 24">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"
+        />
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
+      <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></symbol>
+      <symbol id="i-ticks" viewBox="0 0 24 24"><path d="m2 13 4 4L14 8M10 16l1 1 9-10" /></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24">
+        <path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11Z" /><circle cx="12" cy="10" r="2.6" />
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24">
+        <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" />
+      </symbol>
+      <symbol id="i-insta" viewBox="0 0 24 24">
+        <rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r=".6" />
+      </symbol>
+      <symbol id="i-truck" viewBox="0 0 24 24">
+        <path d="M2 6.5h11.5v10H2zM13.5 9.5h4.2L21.5 13v3.5h-8" /><circle cx="6.5" cy="17.8" r="1.8" /><circle cx="17.5" cy="17.8" r="1.8" />
+      </symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8.5 5-14 14-14 0 9-5.5 14-14 14ZM5 19l8-8" /></symbol>
+      <symbol id="i-gift" viewBox="0 0 24 24">
+        <path d="M4 11h16v9H4zM3 7.5h18V11H3zM12 7.5V20M12 7.5C10 7.5 8 6.6 8 5s2.4-1.6 4 2.5c1.6-4.1 4-3.4 4-2.5s-2 2.5-4 2.5Z" />
+      </symbol>
+      <symbol id="i-note" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5ZM8 9.5h8M8 12.5h5" /></symbol>
+      <symbol id="i-daisy" viewBox="0 0 48 48">
+        <g stroke-width="1.5">
+          <ellipse cx="24" cy="10.8" rx="3.7" ry="8.2" />
+          <ellipse cx="24" cy="10.8" rx="3.7" ry="8.2" transform="rotate(30 24 24)" />
+          <ellipse cx="24" cy="10.8" rx="3.7" ry="8.2" transform="rotate(60 24 24)" />
+          <ellipse cx="24" cy="10.8" rx="3.7" ry="8.2" transform="rotate(90 24 24)" />
+          <ellipse cx="24" cy="10.8" rx="3.7" ry="8.2" transform="rotate(120 24 24)" />
+          <ellipse cx="24" cy="10.8" rx="3.7" ry="8.2" transform="rotate(150 24 24)" />
+          <ellipse cx="24" cy="10.8" rx="3.7" ry="8.2" transform="rotate(180 24 24)" />
+          <ellipse cx="24" cy="10.8" rx="3.7" ry="8.2" transform="rotate(210 24 24)" />
+          <ellipse cx="24" cy="10.8" rx="3.7" ry="8.2" transform="rotate(240 24 24)" />
+          <ellipse cx="24" cy="10.8" rx="3.7" ry="8.2" transform="rotate(270 24 24)" />
+          <ellipse cx="24" cy="10.8" rx="3.7" ry="8.2" transform="rotate(300 24 24)" />
+          <ellipse cx="24" cy="10.8" rx="3.7" ry="8.2" transform="rotate(330 24 24)" />
+        </g>
+        <circle cx="24" cy="24" r="5" fill="#b5553a" stroke="none" />
+      </symbol>
+    </svg>
 
-    <header class="bg-linear-to-br from-rose-100 via-pink-50 to-amber-50">
-      <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2 md:py-24">
-        <div>
-          <p class="text-sm font-semibold uppercase tracking-widest text-rose-500">Taze • Özenli • Zamanında</p>
-          <h1 class="font-display mt-3 text-4xl font-bold leading-tight md:text-6xl">Sevdiklerinize çiçeklerle dokunun</h1>
-          <p class="mt-4 text-lg text-gray-600">Günlük taze çiçeklerle hazırlanan buket ve aranjmanlar. Beğendiğini seç, siparişin doğrudan WhatsApp'a düşsün.</p>
-          <div class="mt-8 flex flex-wrap gap-3">
-            <a href="#urunler" class="rounded-full bg-rose-600 px-7 py-3 font-medium text-white shadow-lg transition hover:bg-rose-700">Çiçekleri İncele</a>
-            <a data-wa="Merhaba, özel bir sipariş vermek istiyorum." class="rounded-full border-2 border-rose-600 px-7 py-3 font-medium text-rose-600 transition hover:bg-rose-600 hover:text-white">Özel Sipariş</a>
-          </div>
-        </div>
-        <div class="relative mx-auto flex h-72 w-72 items-center justify-center rounded-full bg-white/70 text-9xl shadow-xl md:h-96 md:w-96 md:text-[10rem]">
-          💐
-          <span class="absolute -top-2 right-6 text-5xl">🌷</span>
-          <span class="absolute bottom-6 left-0 text-5xl">🌼</span>
+    <a class="skip" href="#icerik">İçeriğe geç</a>
+
+    <div class="topbar">
+      <div class="wrap">
+        <p>Saat <span data-cfg="cutoff">16.00</span>’ya kadar verilen siparişler aynı gün kapınızda.</p>
+        <p class="topbar__r">Kart notu ücretsiz · Özel ambalaj</p>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="logo" href="#" aria-label="Papatya Çiçekçilik, ana sayfa">
+          <svg class="sk logo__mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-daisy" /></svg>
+          <span><b>Papatya</b><small>Çiçekçilik</small></span>
+        </a>
+
+        <nav class="nav" aria-label="Ana menü">
+          <a href="#koleksiyon">Koleksiyon</a>
+          <a href="#ozel-gunler">Özel Günler</a>
+          <a href="#atolye">Atölyemiz</a>
+          <a href="#abonelik">Abonelik</a>
+          <a href="#sss">SSS</a>
+          <a href="#iletisim">İletişim</a>
+        </nav>
+
+        <div class="header__r">
+          <a class="btn btn--primary btn--sm" data-wa="Merhaba, bilgi almak istiyorum.">
+            <svg class="i i--fill" aria-hidden="true"><use href="#i-wa" /></svg><span class="lbl">WhatsApp</span>
+          </a>
+          <button class="burger" id="menu-btn" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="mobile-nav">
+            <span></span><span></span>
+          </button>
         </div>
       </div>
     </header>
 
-    <section class="mx-auto grid max-w-6xl gap-4 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
-      <div class="rounded-2xl bg-white p-6 text-center shadow-sm"><div class="text-4xl">🚚</div><h3 class="mt-2 font-semibold">Aynı Gün Teslimat</h3><p class="mt-1 text-sm text-gray-500">Şehir içi hızlı teslim</p></div>
-      <div class="rounded-2xl bg-white p-6 text-center shadow-sm"><div class="text-4xl">🌿</div><h3 class="mt-2 font-semibold">Günlük Taze</h3><p class="mt-1 text-sm text-gray-500">Her sabah yenilenen stok</p></div>
-      <div class="rounded-2xl bg-white p-6 text-center shadow-sm"><div class="text-4xl">🎀</div><h3 class="mt-2 font-semibold">Özel Ambalaj</h3><p class="mt-1 text-sm text-gray-500">Hediye hazır gelir</p></div>
-      <div class="rounded-2xl bg-white p-6 text-center shadow-sm"><div class="text-4xl">💌</div><h3 class="mt-2 font-semibold">Kart Notu</h3><p class="mt-1 text-sm text-gray-500">Mesajınızı yazıyoruz</p></div>
-    </section>
+    <div class="mobile-nav" id="mobile-nav">
+      <nav aria-label="Mobil menü">
+        <a href="#koleksiyon">Koleksiyon</a>
+        <a href="#ozel-gunler">Özel Günler</a>
+        <a href="#atolye">Atölyemiz</a>
+        <a href="#siparis">Nasıl Sipariş?</a>
+        <a href="#abonelik">Abonelik</a>
+        <a href="#sss">SSS</a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
+      <a class="btn btn--primary btn--block" data-wa="Merhaba, bilgi almak istiyorum.">
+        <svg class="i i--fill" aria-hidden="true"><use href="#i-wa" /></svg>WhatsApp’tan yaz
+      </a>
+    </div>
 
-    <main id="urunler" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-12">
-      <h2 class="font-display text-3xl font-bold">Çiçeklerimiz</h2>
-      <p class="mt-1 text-gray-500">Kategori seçerek filtreleyebilirsin.</p>
-      <div id="filters" class="mt-6 flex flex-wrap gap-2"></div>
-      <section id="flower-grid" class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"></section>
+    <main id="icerik">
+      <section class="hero">
+        <div class="wrap hero__grid">
+          <div class="hero__text">
+            <p class="eyebrow" data-reveal>Şehir içi aynı gün teslimat</p>
+            <h1 class="display" data-reveal style="--d: 80ms">Sözün bittiği yerde <em>çiçek</em> başlar.</h1>
+            <p class="hero__lead" data-reveal style="--d: 160ms">
+              Her sabah çiçek hâlinden aldığımız mevsimin en taze çiçeklerini tezgâhımızda tek tek, elde buket yapıyoruz. Beğendiğinizi
+              seçin, siparişiniz doğrudan WhatsApp’a düşsün.
+            </p>
+            <div class="hero__cta" data-reveal style="--d: 240ms">
+              <a class="btn btn--primary" href="#koleksiyon">Koleksiyonu keşfet <svg class="i" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+              <a class="btn btn--ghost" data-wa="Merhaba, özel bir sipariş vermek istiyorum.">
+                <svg class="i i--fill" aria-hidden="true"><use href="#i-wa" /></svg>WhatsApp’tan yaz
+              </a>
+            </div>
+            <ul class="hero__perks" data-reveal style="--d: 320ms">
+              <li><svg class="i" aria-hidden="true"><use href="#i-truck" /></svg>Aynı gün teslimat</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-note" /></svg>Ücretsiz kart notu</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-gift" /></svg>Özel ambalaj</li>
+            </ul>
+          </div>
+
+          <div class="hero__art" data-reveal style="--d: 120ms">
+            <div class="photo hero__arch" style="--ph: #e2cdb8; --ar: 4/5">
+              <img
+                data-photo="hero-1"
+                src="/images/hero-1.png"
+                alt="Kraft kâğıda sarılmış, bahçe gülleri ve papatyalardan elde hazırlanmış buket"
+                width="1000"
+                height="1250"
+                fetchpriority="high"
+                decoding="async"
+              />
+              <span class="photo__tag">hero-1</span>
+            </div>
+            <div class="photo hero__round" style="--ph: #cdd6bd; --ar: 1">
+              <img
+                data-photo="hero-2"
+                src="/images/hero-2.png"
+                alt="Bir çiçekçinin elleri buketin saplarını ip ile bağlıyor"
+                width="600"
+                height="600"
+                loading="eager"
+                decoding="async"
+              />
+              <span class="photo__tag">hero-2</span>
+            </div>
+            <svg class="hero__badge" viewBox="0 0 140 140" aria-hidden="true">
+              <defs><path id="badge-path" d="M70,70 m-54,0 a54,54 0 1,1 108,0 a54,54 0 1,1 -108,0" /></defs>
+              <circle class="badge-bg" cx="70" cy="70" r="69" />
+              <g class="badge-spin">
+                <text><textPath href="#badge-path" textLength="336" lengthAdjust="spacing">taze çiçek • elde hazırlanır • aynı gün teslimat •</textPath></text>
+              </g>
+              <use class="sk badge-mark" href="#i-daisy" x="47" y="47" width="46" height="46" />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker__track" id="ticker-track">
+          <ul>
+            <li>Taze kesim<svg class="i" aria-hidden="true"><use href="#i-leaf" /></svg></li>
+            <li>Elde hazırlanır<svg class="i" aria-hidden="true"><use href="#i-leaf" /></svg></li>
+            <li>Aynı gün teslimat<svg class="i" aria-hidden="true"><use href="#i-leaf" /></svg></li>
+            <li>Mevsim çiçekleri<svg class="i" aria-hidden="true"><use href="#i-leaf" /></svg></li>
+            <li>Özel ambalaj<svg class="i" aria-hidden="true"><use href="#i-leaf" /></svg></li>
+            <li>Ücretsiz kart notu<svg class="i" aria-hidden="true"><use href="#i-leaf" /></svg></li>
+          </ul>
+        </div>
+      </div>
+
+      <section class="section" id="koleksiyon">
+        <div class="wrap">
+          <div class="shop__head" data-reveal>
+            <div>
+              <p class="eyebrow"><b>01</b> Koleksiyon</p>
+              <h2 class="display">Bu haftanın <em>çiçekleri</em></h2>
+            </div>
+            <p class="shop__intro">
+              Her biri siparişiniz geldiği gün hazırlanır. Boyunu seçin, kart notunuzu yazın, gerisini WhatsApp’ta halledelim.
+            </p>
+          </div>
+
+          <div class="shop__tools" data-reveal>
+            <div class="tabs" id="filters" role="group" aria-label="Kategoriler"></div>
+            <label class="sort">
+              <span>Sırala</span>
+              <select id="sort">
+                <option value="default">Önerilen</option>
+                <option value="asc">Fiyat: artan</option>
+                <option value="desc">Fiyat: azalan</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="grid" id="product-grid" aria-live="polite"></div>
+
+          <p class="shop__foot">
+            Aradığınızı bulamadınız mı?
+            <a class="link" data-wa="Merhaba, koleksiyonda olmayan özel bir çiçek isteğim var.">Bize yazın</a>, istediğiniz gibi hazırlayalım.
+          </p>
+        </div>
+      </section>
+
+      <section class="section section--alt" id="ozel-gunler">
+        <div class="wrap">
+          <div class="head" data-reveal>
+            <p class="eyebrow"><b>02</b> Özel günler</p>
+            <h2 class="display">Her anın bir <em>çiçeği</em> var.</h2>
+          </div>
+
+          <div class="occ">
+            <a class="occ__tile" data-wa="Merhaba, Sevgililer Günü için çiçek önerisi alabilir miyim?" data-reveal>
+              <div class="photo" style="--ph: #b98b7c; --ar: 3/4">
+                <img data-photo="ozel-sevgililer" src="/images/ozel-sevgililer.png" alt="Mum ışığında masada kırmızı güller ve el yazısı bir kart" width="750" height="1000" loading="lazy" decoding="async" />
+                <span class="photo__tag">ozel-sevgililer</span>
+              </div>
+              <div class="occ__txt"><h3>Sevgililer Günü</h3><p>Güller ve ince notlar.</p></div>
+              <span class="occ__go"><svg class="i" aria-hidden="true"><use href="#i-arrow-ur" /></svg></span>
+            </a>
+            <a class="occ__tile" data-wa="Merhaba, Anneler Günü için çiçek önerisi alabilir miyim?" data-reveal style="--d: 90ms">
+              <div class="photo" style="--ph: #c9b2a5; --ar: 3/4">
+                <img data-photo="ozel-anneler" src="/images/ozel-anneler.png" alt="Kahvaltı masasında cam vazoda pastel şakayık ve laleler" width="750" height="1000" loading="lazy" decoding="async" />
+                <span class="photo__tag">ozel-anneler</span>
+              </div>
+              <div class="occ__txt"><h3>Anneler Günü</h3><p>Sevdiği renkte bir teşekkür.</p></div>
+              <span class="occ__go"><svg class="i" aria-hidden="true"><use href="#i-arrow-ur" /></svg></span>
+            </a>
+            <a class="occ__tile" data-wa="Merhaba, doğum günü için çiçek önerisi alabilir miyim?" data-reveal style="--d: 180ms">
+              <div class="photo" style="--ph: #c8b47c; --ar: 3/4">
+                <img data-photo="ozel-dogum-gunu" src="/images/ozel-dogum-gunu.png" alt="Renkli gerbera ve aslanağzı çiçeklerinden neşeli bir doğum günü buketi" width="750" height="1000" loading="lazy" decoding="async" />
+                <span class="photo__tag">ozel-dogum-gunu</span>
+              </div>
+              <div class="occ__txt"><h3>Doğum Günü</h3><p>Neşeli, renkli, akılda kalan.</p></div>
+              <span class="occ__go"><svg class="i" aria-hidden="true"><use href="#i-arrow-ur" /></svg></span>
+            </a>
+            <a class="occ__tile" data-wa="Merhaba, düğün/nişan çiçekleri için bilgi almak istiyorum." data-reveal style="--d: 270ms">
+              <div class="photo" style="--ph: #aab79a; --ar: 3/4">
+                <img data-photo="ozel-dugun" src="/images/ozel-dugun.png" alt="Beyaz gül ve okaliptüsten oluşan gelin buketi" width="750" height="1000" loading="lazy" decoding="async" />
+                <span class="photo__tag">ozel-dugun</span>
+              </div>
+              <div class="occ__txt"><h3>Düğün &amp; Nişan</h3><p>Gelin buketi ve söz çiçekleri.</p></div>
+              <span class="occ__go"><svg class="i" aria-hidden="true"><use href="#i-arrow-ur" /></svg></span>
+            </a>
+          </div>
+
+          <p class="occ__foot" data-reveal>
+            Başka bir gün mü? <a class="link" data-wa="Merhaba, özel bir gün için çiçek yaptırmak istiyorum.">Bize anlatın</a>, size göre hazırlayalım.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="atolye">
+        <div class="wrap story">
+          <div class="story__art" data-reveal>
+            <div class="photo story__big" style="--ph: #d9c6ae; --ar: 4/5">
+              <img data-photo="atolye-1" src="/images/atolye-1.png" alt="Çiçekçi önlüklü bir usta tezgâhta buket hazırlıyor" width="900" height="1125" loading="lazy" decoding="async" />
+              <span class="photo__tag">atolye-1</span>
+            </div>
+            <div class="photo story__small" style="--ph: #cbd5bb; --ar: 1">
+              <img data-photo="atolye-2" src="/images/atolye-2.png" alt="Pencere önünde galvanizli kovalarda taze çiçekler" width="600" height="600" loading="lazy" decoding="async" />
+              <span class="photo__tag">atolye-2</span>
+            </div>
+          </div>
+
+          <div class="story__text">
+            <p class="eyebrow" data-reveal><b>03</b> Atölyemiz</p>
+            <h2 class="display" data-reveal style="--d: 80ms">Çiçeği <em>tanıyan</em> ellerde hazırlanır.</h2>
+            <p data-reveal style="--d: 160ms">
+              Papatya’da her gün çiçek hâlinden gelen taze çiçeklerle başlıyoruz. Gövdeleri keser, yaprakları ayıklar, renkleri tezgâhta
+              tek tek yan yana getiririz. Hazır kalıp yok; her buket o gün elimizdeki en iyi çiçeklerle ve sizin anlattığınız hikâyeye göre
+              şekillenir.
+            </p>
+            <p data-reveal style="--d: 220ms">
+              Çiçeğin ömrü kısa. Bu yüzden onu zamanında ve özenle ulaştırmak, işimizin en az yarısı.
+            </p>
+            <dl class="facts" data-reveal style="--d: 300ms">
+              <div><dt>Her sabah</dt><dd>Çiçek hâlinden taze alım</dd></div>
+              <div><dt>Aynı gün</dt><dd>Şehir içi teslimat</dd></div>
+              <div><dt>Ücretsiz</dt><dd>Kart notu ve ambalaj</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--alt" id="siparis">
+        <div class="wrap order">
+          <div>
+            <div class="head" data-reveal>
+              <p class="eyebrow"><b>04</b> Sipariş</p>
+              <h2 class="display">Üç adımda, <em>sohbet eder gibi.</em></h2>
+            </div>
+            <ol class="steps">
+              <li class="step" data-reveal>
+                <span class="step__n">1</span>
+                <div><h3>Çiçeğinizi seçin</h3><p>Koleksiyondan beğendiğinizi açın; boyu ve kart notunu belirleyin.</p></div>
+              </li>
+              <li class="step" data-reveal style="--d: 90ms">
+                <span class="step__n">2</span>
+                <div><h3>WhatsApp’ta yazın</h3><p>Hazır mesaj açılır. Adres, saat ve alıcı bilgisini eklemeniz yeter.</p></div>
+              </li>
+              <li class="step" data-reveal style="--d: 180ms">
+                <span class="step__n">3</span>
+                <div><h3>Kapınızda karşılayın</h3><p>Çiçek özenle paketlenir, yola çıkmadan önce fotoğrafını size göndeririz.</p></div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="chat" data-reveal style="--d: 120ms" aria-hidden="true">
+            <div class="chat__bar">
+              <span class="chat__avatar"><svg class="sk" viewBox="0 0 48 48"><use href="#i-daisy" /></svg></span>
+              <div><b>Papatya Çiçekçilik</b><small>çevrimiçi</small></div>
+            </div>
+            <div class="chat__body">
+              <div class="bubble bubble--out">
+                Merhaba, “Kırmızı Gül Buketi” (450 ₺) siparişi vermek istiyorum.
+                <time>10:12 <svg class="i" aria-hidden="true"><use href="#i-ticks" /></svg></time>
+              </div>
+              <div class="bubble bubble--in">
+                Merhaba, hoş geldiniz! Teslimat adresini ve saatini yazar mısınız? Kart notunuzu da ekleyebiliriz.
+                <time>10:13</time>
+              </div>
+              <div class="bubble bubble--out">
+                Yarın 14.00’e kadar, kart notu: “İyi ki doğdun anne.”
+                <time>10:14 <svg class="i" aria-hidden="true"><use href="#i-ticks" /></svg></time>
+              </div>
+              <div class="bubble bubble--in bubble--photo">
+                <div class="photo" style="--ph: #d8b4a6; --ar: 4/3">
+                  <img data-photo="kirmizi-gul-buketi" src="/images/kirmizi-gul-buketi.png" alt="" width="600" height="450" loading="lazy" decoding="async" />
+                </div>
+                <p>Hazır! Yola çıkmadan önce son hâli böyle.</p>
+                <time>11:40</time>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--dark" id="abonelik">
+        <div class="wrap sub">
+          <div class="sub__art" data-reveal>
+            <div class="photo sub__arch" style="--ph: #4a6350; --ar: 3/4">
+              <img data-photo="abonelik" src="/images/abonelik.png" alt="Mutfak masasında cam vazoda mevsim çiçekleri" width="900" height="1200" loading="lazy" decoding="async" />
+              <span class="photo__tag">abonelik</span>
+            </div>
+          </div>
+
+          <div class="sub__text">
+            <p class="eyebrow" data-reveal><b>05</b> Çiçek aboneliği</p>
+            <h2 class="display" data-reveal style="--d: 80ms">Evinizde her hafta <em>taze bir bahar.</em></h2>
+            <p data-reveal style="--d: 160ms">
+              Salona, mutfağa ya da ofisinize; mevsimin çiçeklerinden hazırlanan buket, belirlediğiniz günde kapıda. İstediğiniz zaman
+              duraklatabilir ya da bırakabilirsiniz.
+            </p>
+
+            <ul class="plans" data-reveal style="--d: 220ms">
+              <li>
+                <a class="plan" data-wa="Merhaba, haftalık çiçek aboneliği hakkında bilgi almak istiyorum.">
+                  <div><h3>Haftalık</h3><p>Her hafta yeni bir mevsim buketi.</p></div>
+                  <span class="plan__price">290 ₺<small>/ teslimat</small></span>
+                  <svg class="i plan__go" aria-hidden="true"><use href="#i-arrow" /></svg>
+                </a>
+              </li>
+              <li>
+                <a class="plan" data-wa="Merhaba, 15 günlük çiçek aboneliği hakkında bilgi almak istiyorum.">
+                  <div><h3>15 Günlük</h3><p>İki haftada bir, biraz daha dolgun.</p></div>
+                  <span class="plan__price">320 ₺<small>/ teslimat</small></span>
+                  <svg class="i plan__go" aria-hidden="true"><use href="#i-arrow" /></svg>
+                </a>
+              </li>
+              <li>
+                <a class="plan" data-wa="Merhaba, aylık çiçek aboneliği hakkında bilgi almak istiyorum.">
+                  <div><h3>Aylık</h3><p>Ayda bir, gösterişli bir aranjman.</p></div>
+                  <span class="plan__price">420 ₺<small>/ teslimat</small></span>
+                  <svg class="i plan__go" aria-hidden="true"><use href="#i-arrow" /></svg>
+                </a>
+              </li>
+            </ul>
+
+            <p class="sub__note" data-reveal style="--d: 280ms">
+              Ofis, otel ve restoranlar için kurumsal çözümlerimiz de var. <a class="link link--light" data-wa="Merhaba, kurumsal çiçek hizmeti hakkında bilgi almak istiyorum.">Bize yazın.</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="yorumlar">
+        <div class="wrap">
+          <div class="head" data-reveal>
+            <p class="eyebrow"><b>06</b> Yorumlar</p>
+            <h2 class="display">Çiçekler gittikten sonra <em>gelen mesajlar.</em></h2>
+          </div>
+
+          <div class="quotes">
+            <figure class="quote" data-reveal>
+              <figcaption>Elif K.</figcaption>
+              <blockquote>Gül buketi tam zamanında geldi, annem çok sevindi. Teşekkürler!</blockquote>
+              <p class="quote__meta"><span>Kırmızı Gül Buketi</span><time>14:32 <svg class="i" aria-hidden="true"><use href="#i-ticks" /></svg></time></p>
+            </figure>
+            <figure class="quote" data-reveal style="--d: 110ms">
+              <figcaption>Mehmet A.</figcaption>
+              <blockquote>Orkide hâlâ capcanlı. WhatsApp’tan sipariş vermek çok pratikti.</blockquote>
+              <p class="quote__meta"><span>Pembe Orkide</span><time>09:18 <svg class="i" aria-hidden="true"><use href="#i-ticks" /></svg></time></p>
+            </figure>
+            <figure class="quote" data-reveal style="--d: 220ms">
+              <figcaption>Zeynep D.</figcaption>
+              <blockquote>Ambalaj çok şıktı, kart notu da harikaydı. Kesinlikle tekrar sipariş vereceğim.</blockquote>
+              <p class="quote__meta"><span>Pastel Gül Buketi</span><time>18:05 <svg class="i" aria-hidden="true"><use href="#i-ticks" /></svg></time></p>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--alt" id="sss">
+        <div class="wrap faq">
+          <div class="head" data-reveal>
+            <p class="eyebrow"><b>07</b> Sıkça sorulanlar</p>
+            <h2 class="display">Aklınıza takılanlar.</h2>
+            <p class="faq__side">Burada yoksa <a class="link" data-wa="Merhaba, bir sorum var.">WhatsApp’tan sorun</a>, hemen yanıtlayalım.</p>
+          </div>
+
+          <div class="faq__list" data-reveal style="--d: 100ms">
+            <details>
+              <summary>Hangi bölgelere teslimat yapıyorsunuz?<span class="plus"><svg class="i" aria-hidden="true"><use href="#i-plus" /></svg></span></summary>
+              <p class="ans">Şehir içinde tüm ilçelere teslimat yapıyoruz. Teslimat ücreti ve süresi bölgeye göre değişir; adresinizi yazın, hemen dönüş yapalım.</p>
+            </details>
+            <details>
+              <summary>Aynı gün teslimat için son sipariş saati nedir?<span class="plus"><svg class="i" aria-hidden="true"><use href="#i-plus" /></svg></span></summary>
+              <p class="ans">Saat <span data-cfg="cutoff">16.00</span>’ya kadar verilen siparişler aynı gün teslim edilir. Sevgililer Günü ve Anneler Günü gibi yoğun günlerde bu saat öne çekilebilir; mümkünse bir gün önceden yazmanızı öneririz.</p>
+            </details>
+            <details>
+              <summary>Ödemeyi nasıl yapıyorum?<span class="plus"><svg class="i" aria-hidden="true"><use href="#i-plus" /></svg></span></summary>
+              <p class="ans">Siparişinizi WhatsApp’ta netleştirdikten sonra havale/EFT ile ya da kapıda ödeme seçeneğiyle tamamlayabilirsiniz.</p>
+            </details>
+            <details>
+              <summary>Kart notunu nasıl ekliyorum?<span class="plus"><svg class="i" aria-hidden="true"><use href="#i-plus" /></svg></span></summary>
+              <p class="ans">Ürün penceresindeki kart notu alanına yazmanız yeterli. Ücretsiz; notunuzu elle yazıp buketin içine yerleştiriyoruz.</p>
+            </details>
+            <details>
+              <summary>Çiçeklerim ne kadar dayanır, nasıl bakmalıyım?<span class="plus"><svg class="i" aria-hidden="true"><use href="#i-plus" /></svg></span></summary>
+              <p class="ans">Saplarını 1–2 cm eğik kesin, temiz ve serin suya koyun, suyu iki günde bir değiştirin. Doğrudan güneşten ve ısıtıcılardan uzak tutarsanız çoğu çiçek 5–10 gün taze kalır.</p>
+            </details>
+            <details>
+              <summary>Alıcı evde yoksa ne olur?<span class="plus"><svg class="i" aria-hidden="true"><use href="#i-plus" /></svg></span></summary>
+              <p class="ans">Önce alıcıyı ararız. Ulaşamazsak size danışır, komşuya ya da güvenlik görevlisine bırakıp bırakmayacağımıza birlikte karar veririz.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="iletisim">
+        <div class="wrap contact">
+          <div class="contact__text">
+            <p class="eyebrow" data-reveal><b>08</b> İletişim</p>
+            <h2 class="display" data-reveal style="--d: 80ms">Uğrayın, ya da <em>yazın.</em></h2>
+
+            <dl class="info" data-reveal style="--d: 160ms">
+              <div>
+                <dt>Adres</dt>
+                <dd data-cfg="address">Örnek Mah. Çiçek Sok. No:12, Şehir Merkezi</dd>
+              </div>
+              <div>
+                <dt>Çalışma saatleri</dt>
+                <dd>
+                  <ul class="hours" id="hours-list"></ul>
+                  <p class="status" id="open-status" hidden><i></i><span></span></p>
+                </dd>
+              </div>
+              <div>
+                <dt>Telefon</dt>
+                <dd><a class="link" data-href="phone" data-cfg="phoneDisplay" href="#">+90 5XX XXX XX XX</a></dd>
+              </div>
+              <div>
+                <dt>Instagram</dt>
+                <dd><a class="link" data-href="instagram" data-cfg="instagramHandle" href="#">@papatyacicekcilik</a></dd>
+              </div>
+            </dl>
+
+            <div class="contact__cta" data-reveal style="--d: 240ms">
+              <a class="btn btn--primary" data-wa="Merhaba, bilgi almak istiyorum.">
+                <svg class="i i--fill" aria-hidden="true"><use href="#i-wa" /></svg>WhatsApp’tan yaz
+              </a>
+              <a class="btn btn--ghost" data-href="maps">
+                <svg class="i" aria-hidden="true"><use href="#i-pin" /></svg>Yol tarifi al
+              </a>
+            </div>
+          </div>
+
+          <div class="map" id="map" data-reveal style="--d: 120ms">
+            <div class="map__fallback" id="map-fallback">
+              <svg class="map__pin" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin" /></svg>
+              <div class="map__card">
+                <b>Papatya Çiçekçilik</b>
+                <span data-cfg="address">Örnek Mah. Çiçek Sok. No:12, Şehir Merkezi</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <section id="nasil" class="scroll-mt-20 bg-white py-16">
-      <div class="mx-auto max-w-6xl px-4 text-center">
-        <h2 class="font-display text-3xl font-bold">3 Adımda Sipariş</h2>
-        <div class="mt-10 grid gap-8 md:grid-cols-3">
-          <div><div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-rose-100 text-2xl font-bold text-rose-600">1</div><h3 class="mt-3 font-semibold">Çiçeği seç</h3><p class="mt-1 text-sm text-gray-500">Beğendiğin ürünün butonuna tıkla.</p></div>
-          <div><div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-rose-100 text-2xl font-bold text-rose-600">2</div><h3 class="mt-3 font-semibold">WhatsApp'ta yaz</h3><p class="mt-1 text-sm text-gray-500">Hazır mesaj açılır, adres ve notunu ekle.</p></div>
-          <div><div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-rose-100 text-2xl font-bold text-rose-600">3</div><h3 class="mt-3 font-semibold">Kapında teslim</h3><p class="mt-1 text-sm text-gray-500">Çiçeğin özenle hazırlanıp getirilir.</p></div>
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer__top">
+          <div class="footer__brand">
+            <a class="logo logo--light" href="#" aria-label="Başa dön">
+              <svg class="sk logo__mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-daisy" /></svg>
+              <span><b>Papatya</b><small>Çiçekçilik</small></span>
+            </a>
+            <p>Taze, özenli ve zamanında. Sevdiklerinize çiçeklerle dokunmanın en kolay yolu.</p>
+          </div>
+          <div>
+            <h4>Keşfet</h4>
+            <ul>
+              <li><a href="#koleksiyon">Koleksiyon</a></li>
+              <li><a href="#ozel-gunler">Özel Günler</a></li>
+              <li><a href="#abonelik">Abonelik</a></li>
+              <li><a href="#siparis">Nasıl Sipariş?</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Bilgi</h4>
+            <ul>
+              <li><a href="#atolye">Atölyemiz</a></li>
+              <li><a href="#yorumlar">Yorumlar</a></li>
+              <li><a href="#sss">Sıkça Sorulanlar</a></li>
+              <li><a href="#iletisim">İletişim</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Bize ulaşın</h4>
+            <ul>
+              <li><a data-wa="Merhaba, bilgi almak istiyorum.">WhatsApp</a></li>
+              <li><a data-href="instagram" href="#">Instagram</a></li>
+              <li><a data-href="phone" data-cfg="phoneDisplay" href="#">+90 5XX XXX XX XX</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="footer__mark" aria-hidden="true">Papatya</p>
+
+        <div class="footer__bar">
+          <p>© <span id="year">2026</span> Papatya Çiçekçilik. Tüm hakları saklıdır.</p>
+          <p>Üniversite projesi</p>
         </div>
       </div>
-    </section>
+    </footer>
 
-    <section id="yorumlar" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-16">
-      <h2 class="font-display text-center text-3xl font-bold">Müşterilerimiz Ne Diyor?</h2>
-      <div class="mt-10 grid gap-6 md:grid-cols-3">
-        <blockquote class="rounded-2xl bg-white p-6 shadow-sm"><p class="text-amber-400">★★★★★</p><p class="mt-2 text-gray-600">"Gül buketi tam zamanında geldi, annem çok sevindi."</p><footer class="mt-3 text-sm font-semibold">Elif K.</footer></blockquote>
-        <blockquote class="rounded-2xl bg-white p-6 shadow-sm"><p class="text-amber-400">★★★★★</p><p class="mt-2 text-gray-600">"Orkide hâlâ capcanlı. WhatsApp'tan sipariş çok pratik."</p><footer class="mt-3 text-sm font-semibold">Mehmet A.</footer></blockquote>
-        <blockquote class="rounded-2xl bg-white p-6 shadow-sm"><p class="text-amber-400">★★★★★</p><p class="mt-2 text-gray-600">"Ambalaj çok şıktı, kart notu da harikaydı."</p><footer class="mt-3 text-sm font-semibold">Zeynep D.</footer></blockquote>
+    <a class="wa-float" id="wa-float" data-wa="Merhaba, bilgi almak istiyorum." aria-label="WhatsApp ile yaz">
+      <span class="wa-float__label">Bize yazın</span>
+      <span class="wa-float__icon"><svg class="i i--fill" aria-hidden="true"><use href="#i-wa" /></svg></span>
+    </a>
+
+    <dialog class="dialog" id="product-dialog" aria-labelledby="dlg-title">
+      <button class="dialog__close" type="button" data-close aria-label="Kapat">
+        <svg class="i" aria-hidden="true"><use href="#i-close" /></svg>
+      </button>
+      <div class="dialog__media" id="dlg-media"></div>
+      <div class="dialog__body">
+        <p class="dialog__cat" id="dlg-cat"></p>
+        <h3 class="display" id="dlg-title"></h3>
+        <p class="dialog__price" id="dlg-price"></p>
+        <p class="dialog__desc" id="dlg-desc"></p>
+
+        <fieldset class="sizes" id="dlg-sizes">
+          <legend>Boy seçin</legend>
+          <div class="sizes__row" id="dlg-size-row"></div>
+        </fieldset>
+
+        <label class="field">
+          <span>Kart notu <small>isteğe bağlı, ücretsiz</small></span>
+          <textarea id="dlg-note" rows="3" maxlength="160" placeholder="Örn: İyi ki doğdun, iyi ki varsın."></textarea>
+          <small class="field__count" id="dlg-count">0 / 160</small>
+        </label>
+
+        <a class="btn btn--primary btn--block" id="dlg-order" target="_blank" rel="noopener noreferrer">
+          <svg class="i i--fill" aria-hidden="true"><use href="#i-wa" /></svg>WhatsApp ile sipariş ver
+        </a>
+        <p class="dialog__fine">Adres ve teslimat saatini WhatsApp’ta birlikte netleştiririz.</p>
       </div>
-    </section>
-
-    <section id="iletisim" class="scroll-mt-20 bg-rose-600 py-14 text-white">
-      <div class="mx-auto grid max-w-6xl gap-8 px-4 md:grid-cols-3">
-        <div><h3 class="font-display text-xl font-bold">📍 Adres</h3><p class="mt-2 text-rose-100">Örnek Mah. Çiçek Sok. No:12<br />Şehir Merkezi</p></div>
-        <div><h3 class="font-display text-xl font-bold">🕘 Çalışma Saatleri</h3><p class="mt-2 text-rose-100">Pazartesi – Cumartesi: 08.00 – 20.00<br />Pazar: 10.00 – 18.00</p></div>
-        <div>
-          <h3 class="font-display text-xl font-bold">💬 Bize Yazın</h3>
-          <a data-wa="Merhaba, bilgi almak istiyorum." class="mt-3 inline-block rounded-full bg-white px-6 py-2.5 font-medium text-rose-600 hover:bg-rose-50">WhatsApp'tan Yaz</a>
-        </div>
-      </div>
-    </section>
-
-    <footer class="bg-gray-900 py-6 text-center text-sm text-gray-400">© 2026 Papatya Çiçekçilik – Üniversite projesi</footer>
-
-    <a data-wa="Merhaba, bilgi almak istiyorum." aria-label="WhatsApp ile yaz"
-       class="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-green-500 text-3xl shadow-xl transition hover:scale-110 hover:bg-green-600">💬</a>
+    </dialog>
 
     <script type="module" src="/src/main.ts"></script>
   </body>

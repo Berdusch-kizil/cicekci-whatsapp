@@ -1,17 +1,26 @@
-import type { Flower } from "./types";
-
-const WHATSAPP_NUMBER = "905XXXXXXXXX"; 
-
-type OrderInfo = Pick<Flower, "name" | "price">;
+import { config } from "./config";
+import { formatPrice } from "./format";
 
 export function buildContactUrl(message: string): string {
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
-export function buildWhatsAppUrl({ name, price }: OrderInfo): string {
-  return buildContactUrl(`Merhaba, "${name}" (${price} TL) siparişi vermek istiyorum.`);
+export interface OrderInfo {
+  name: string;
+  price: number;
+  size?: string;
+  note?: string;
 }
 
-export function orderOnWhatsApp(info: OrderInfo): void {
-  window.open(buildWhatsAppUrl(info), "_blank", "noopener,noreferrer");
+export function buildOrderMessage({ name, price, size, note }: OrderInfo): string {
+  const lines = ["Merhaba, sipariş vermek istiyorum:", "", `Ürün: ${name}`];
+  if (size) lines.push(`Boy: ${size}`);
+  lines.push(`Tutar: ${formatPrice(price)}`);
+  if (note?.trim()) lines.push(`Kart notu: ${note.trim()}`);
+  lines.push("", "Teslimat adresi ve saati:");
+  return lines.join("\n");
+}
+
+export function buildOrderUrl(info: OrderInfo): string {
+  return buildContactUrl(buildOrderMessage(info));
 }
